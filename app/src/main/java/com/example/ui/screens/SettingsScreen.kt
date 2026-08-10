@@ -916,7 +916,7 @@ fun SettingsScreen(
                             val file = viewModel.exportHistoryToCsv(context.cacheDir)
                             if (file != null) {
                                 try {
-                                    val authority = "com.example.fileprovider"
+                                    val authority = "${context.packageName}.fileprovider"
                                     val uri: android.net.Uri = androidx.core.content.FileProvider.getUriForFile(context, authority, file)
                                     val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                                         type = "text/csv"
