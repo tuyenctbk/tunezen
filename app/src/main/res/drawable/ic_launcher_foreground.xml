@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Precision Meter Arc (Glowing Cyan) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M 26,64 A 32,32 0 0,1 82,64" />
+
+    <!-- Calibration Ticks -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M 26,64 L 31,61 M 38,44 L 42,48 M 68,44 L 64,48 M 82,64 L 77,61" />
+
+    <!-- In-Tune Center Top Beacon Dot -->
+    <path
+        android:fillColor="#00FFB2"
+        android:pathData="M 54,28 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+
+    <!-- Tuning Fork Silhouette (Cyan / Emerald Gradient aesthetic) -->
+    <!-- Left Prong -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M 40,42 L 44,42 L 44,60 C 44,65 48,68 54,68 C 60,68 64,65 64,60 L 64,42 L 68,42 L 68,60 C 68,68 61,72 56,72 L 56,84 L 52,84 L 52,72 C 47,72 40,68 40,60 Z" />
+
+    <!-- Center In-Tune Needle (Emerald Green) -->
+    <path
+        android:strokeColor="#00FFB2"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M 54,64 L 54,32" />
+
+    <!-- Needle Pivot Base -->
+    <path
+        android:fillColor="#00FFB2"
+        android:pathData="M 54,64 m -5,0 a 5,5 0 1,0 10,0 a 5,5 0 1,0 -10,0" />
+</vector>

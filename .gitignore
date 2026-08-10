@@ -1,0 +1,46 @@
+# Built files and Gradle outputs
+*.iml
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.ap_
+*.apk
+*.aab
+*.dex
+*.class
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local configuration & environment files
+local.properties
+.env
+.env.local
+.env.*.local
+
+# Keystores & signing keys
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+common_release_key.jks
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Fastlane & Log files
+*.log
