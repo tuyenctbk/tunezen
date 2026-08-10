@@ -19,7 +19,7 @@ android {
     applicationId = "com.soloprono.tunezen"
     minSdk = 24
     targetSdk = 36
-    versionCode = 12
+    versionCode = 13
     versionName = "1.5.2"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
