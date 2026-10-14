@@ -37,7 +37,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.tunezen.R
+import com.example.R
 import com.example.model.PitchResult
 import com.example.ui.theme.AmberFlat
 import com.example.ui.theme.CyanAccent

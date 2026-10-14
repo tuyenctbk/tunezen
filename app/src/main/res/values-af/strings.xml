@@ -214,6 +214,9 @@
     <string name="last_n_logs_format">LAST %1$d LOGS</string>
     <string name="track_consistency_empty">Tune an instrument to start tracking consistency</string>
     <string name="vocal_pitch_stability_title">10s PITCH STABILITY (FREQ DEVIATION)</string>
+    <string name="stability_score_format">Stability: %1$d%%</string>
+    <string name="avg_dev_format">Avg Dev: %1$.2f Hz</string>
+    <string name="window_10s">10s Window</string>
     <string name="tour_chip">Tour</string>
     <string name="ref_pitch_label">REF. PITCH</string>
     <string name="tuning_instrument_label">TUNING INSTRUMENT</string>
