@@ -27,10 +27,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
 import com.example.ui.theme.TunerThemePalettes
@@ -87,7 +89,7 @@ fun AudioWaveformCanvas(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = "REAL-TIME SIGNAL WAVEFORM",
+                    text = stringResource(R.string.waveform_visualizer_title),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextMuted,

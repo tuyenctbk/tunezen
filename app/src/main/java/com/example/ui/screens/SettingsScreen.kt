@@ -132,13 +132,13 @@ fun SettingsScreen(
             )
             Column {
                 Text(
-                    text = "Tuner Settings",
+                    text = stringResource(R.string.settings_title),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
                 Text(
-                    text = "Configure audio DSP, reference frequencies, and feedback",
+                    text = stringResource(R.string.settings_desc),
                     fontSize = 12.sp,
                     color = TextMuted
                 )
@@ -165,12 +165,12 @@ fun SettingsScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Brightness4,
-                            contentDescription = "Theme",
+                            contentDescription = stringResource(R.string.settings_display_theme),
                             tint = CyanAccent,
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "DISPLAY THEME",
+                            text = stringResource(R.string.settings_display_theme),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -180,10 +180,10 @@ fun SettingsScreen(
 
                     Text(
                         text = when (themeMode) {
-                            "LIGHT" -> "Paper Light"
-                            "DARK" -> "OLED Dark"
-                            "SYSTEM" -> "System Auto"
-                            else -> "OLED Dark"
+                            "LIGHT" -> stringResource(R.string.theme_paper_light)
+                            "DARK" -> stringResource(R.string.theme_oled_dark)
+                            "SYSTEM" -> stringResource(R.string.theme_system_auto)
+                            else -> stringResource(R.string.theme_oled_dark)
                         },
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
@@ -234,7 +234,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(15.dp)
                             )
                             Text(
-                                text = "OLED Dark",
+                                text = stringResource(R.string.theme_oled_dark),
                                 fontSize = 12.sp,
                                 fontWeight = if (isDarkSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isDarkSelected) CyanAccent else TextSecondary
@@ -266,7 +266,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(15.dp)
                             )
                             Text(
-                                text = "System Auto",
+                                text = stringResource(R.string.theme_system_auto),
                                 fontSize = 12.sp,
                                 fontWeight = if (isSystemSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSystemSelected) CyanAccent else TextSecondary
@@ -298,7 +298,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(15.dp)
                             )
                             Text(
-                                text = "Paper Light",
+                                text = stringResource(R.string.theme_paper_light),
                                 fontSize = 12.sp,
                                 fontWeight = if (isLightSelected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isLightSelected) CyanAccent else TextSecondary
@@ -334,7 +334,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "TUNER HIGH-CONTRAST PALETTE",
+                            text = stringResource(R.string.settings_palette_title),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -419,7 +419,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "SMART POWER-SAVING MODE",
+                            text = stringResource(R.string.settings_power_save_title),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -443,7 +443,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Detects silence (low amplitude in audio input) and pauses the heavy 64-bin FFT spectrum and pitch detection algorithms to significantly save battery.",
+                    text = stringResource(R.string.settings_power_save_desc),
                     fontSize = 12.sp,
                     color = TextSecondary
                 )
@@ -497,7 +497,7 @@ fun SettingsScreen(
                     )
                     Column {
                         Text(
-                            text = "Microtonal Temperaments",
+                            text = stringResource(R.string.settings_temperament_title),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
@@ -525,7 +525,7 @@ fun SettingsScreen(
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = "Configure",
+                        text = stringResource(R.string.configure),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = CyanAccent
@@ -562,7 +562,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "NOISE FILTER GATE",
+                            text = stringResource(R.string.settings_noise_filter_title),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -680,13 +680,13 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Automated Mic Gain Control (AGC)",
+                            text = stringResource(R.string.settings_agc_title),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Text(
-                            text = "Normalizes signal amplitude dynamically for consistent waveform display & pitch lock",
+                            text = stringResource(R.string.settings_agc_desc),
                             fontSize = 11.sp,
                             color = TextMuted
                         )
@@ -720,7 +720,7 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Active Gain Boost:",
+                                text = stringResource(R.string.settings_gain_boost_label),
                                 fontSize = 12.sp,
                                 color = TextSecondary
                             )
@@ -760,7 +760,7 @@ fun SettingsScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "REFERENCE TONE WAVEFORM",
+                        text = stringResource(R.string.settings_ref_tone_waveform),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextMuted,
@@ -774,7 +774,11 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf("SINE" to "Pure Sine", "TRIANGLE" to "Triangle", "SOFT" to "Warm Soft").forEach { (type, label) ->
+                    listOf(
+                        "SINE" to stringResource(R.string.waveform_pure_sine),
+                        "TRIANGLE" to stringResource(R.string.waveform_triangle),
+                        "SOFT" to stringResource(R.string.waveform_warm_soft)
+                    ).forEach { (type, label) ->
                         val isSelected = waveType.equals(type, ignoreCase = true)
                         Box(
                             modifier = Modifier
@@ -825,13 +829,13 @@ fun SettingsScreen(
                     )
                     Column {
                         Text(
-                            text = "Tactile In-Tune Vibration",
+                            text = stringResource(R.string.settings_tactile_vibration_title),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Text(
-                            text = "Subtle haptic pulse when note hits exact pitch",
+                            text = stringResource(R.string.settings_tactile_vibration_desc),
                             fontSize = 12.sp,
                             color = TextMuted
                         )
@@ -872,7 +876,7 @@ fun SettingsScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "TUNING HISTORY BACKUP",
+                        text = stringResource(R.string.settings_history_backup_title),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextMuted,
@@ -883,7 +887,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Backup your tuning session history. This will generate a standard CSV file with all pitch, error, and instrument data that can be used for performance logs or practice analysis.",
+                    text = stringResource(R.string.settings_history_backup_desc),
                     fontSize = 12.sp,
                     color = TextSecondary
                 )
@@ -898,13 +902,13 @@ fun SettingsScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Available Records",
+                            text = stringResource(R.string.settings_available_records),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted
                         )
                         Text(
-                            text = if (recordCount == 1) "1 session log" else "$recordCount session logs",
+                            text = if (recordCount == 1) stringResource(R.string.settings_session_log_single) else stringResource(R.string.settings_session_log_plural, recordCount),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = if (recordCount > 0) EmeraldInTune else TextMuted
@@ -949,7 +953,7 @@ fun SettingsScreen(
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
-                            Text("Export CSV", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.export_csv), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -976,7 +980,7 @@ fun SettingsScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "ABOUT TUNEZEN",
+                        text = stringResource(R.string.about_tunezen_title),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = EmeraldInTune,
@@ -987,13 +991,13 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "TuneZen v1.0 • 100% Free Minimalist Audio DSP Engine",
+                    text = stringResource(R.string.about_tunezen_heading),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
                 Text(
-                    text = "Zero subscriptions, local YIN/FFT pitch detection. Built for student musicians, teachers, and acoustic players.",
+                    text = stringResource(R.string.about_tunezen_desc),
                     fontSize = 12.sp,
                     color = TextSecondary,
                     modifier = Modifier.padding(top = 4.dp)
@@ -1021,7 +1025,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(imageVector = Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text("Feature Tour", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.feature_tour), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -1041,7 +1045,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(imageVector = Icons.Default.PlayCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text("Reset Guide", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.reset_guide), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -1068,7 +1072,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text("Share App", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.share_app), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -1088,7 +1092,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(imageVector = Icons.Default.Star, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text("Rate 5 Stars", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.rate_5_stars), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }

@@ -38,10 +38,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
 import com.example.ui.theme.OledBackground
@@ -90,7 +92,7 @@ fun RateAppDialog(
                         )
                     }
                     Text(
-                        text = "Rate TuneZen 5 Stars ⭐",
+                        text = stringResource(R.string.rate_dialog_title),
                         color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -114,7 +116,7 @@ fun RateAppDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    text = "Your instrument is sounding great! If TuneZen helps you stay in pitch, please leave us a 5-star rating on Google Play.",
+                    text = stringResource(R.string.rate_dialog_message),
                     fontSize = 12.sp,
                     color = TextSecondary,
                     textAlign = TextAlign.Center,
@@ -208,7 +210,7 @@ fun RateAppDialog(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Rate 5 Stars on Google Play",
+                        text = stringResource(R.string.rate_dialog_confirm),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -219,10 +221,10 @@ fun RateAppDialog(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(onClick = onRemindLater) {
-                        Text("Remind Later", fontSize = 11.sp, color = TextMuted)
+                        Text(stringResource(R.string.rate_dialog_remind), fontSize = 11.sp, color = TextMuted)
                     }
                     TextButton(onClick = onNeverAskAgain) {
-                        Text("No Thanks", fontSize = 11.sp, color = TextMuted)
+                        Text(stringResource(R.string.rate_dialog_no_thanks), fontSize = 11.sp, color = TextMuted)
                     }
                 }
             }

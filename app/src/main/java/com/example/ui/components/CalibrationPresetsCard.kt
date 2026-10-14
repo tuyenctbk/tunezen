@@ -44,8 +44,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.model.CalibrationPreset
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
@@ -108,14 +110,14 @@ fun CalibrationPresetsCard(
                     )
                     Column {
                         Text(
-                            text = "CALIBRATION & TEMPERAMENT PRESETS",
+                            text = stringResource(R.string.calib_presets_title),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
                             letterSpacing = 1.1.sp
                         )
                         Text(
-                            text = "Quickly restore saved A4 pitch & scale temperaments",
+                            text = stringResource(R.string.calib_presets_desc),
                             fontSize = 11.sp,
                             color = TextSecondary
                         )
@@ -189,7 +191,7 @@ fun CalibrationPresetsCard(
                                                 .padding(horizontal = 4.dp, vertical = 1.dp)
                                         ) {
                                             Text(
-                                                text = "CUSTOM",
+                                                text = stringResource(R.string.preset_custom_badge),
                                                 fontSize = 8.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = EmeraldInTune
@@ -198,7 +200,11 @@ fun CalibrationPresetsCard(
                                     }
                                 }
                                 Text(
-                                    text = "${String.format("%.1f", preset.referenceA4)} Hz • Temperament: ${preset.temperament}",
+                                    text = stringResource(
+                                        R.string.calib_preset_details_format,
+                                        preset.referenceA4,
+                                        preset.temperament
+                                    ),
                                     fontSize = 10.sp,
                                     color = if (isSelected) CyanAccent.copy(alpha = 0.8f) else TextMuted,
                                     fontFamily = FontFamily.Monospace
@@ -215,7 +221,7 @@ fun CalibrationPresetsCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Delete,
-                                    contentDescription = "Delete Preset",
+                                    contentDescription = stringResource(R.string.delete_preset),
                                     tint = RubySharp,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -251,7 +257,11 @@ fun CalibrationPresetsCard(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "Save Current (${String.format("%.1f", currentA4)}Hz • $currentTemperament) as Preset",
+                        text = stringResource(
+                            R.string.save_current_as_preset_format,
+                            currentA4,
+                            currentTemperament
+                        ),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -275,7 +285,7 @@ fun CalibrationPresetsCard(
                         tint = CyanAccent
                     )
                     Text(
-                        text = "Save Calibration Preset",
+                        text = stringResource(R.string.calib_save_preset_title),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
@@ -285,7 +295,11 @@ fun CalibrationPresetsCard(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Saves reference A4 pitch (${String.format("%.1f", currentA4)} Hz) and temperament ($currentTemperament) together for 1-tap switching.",
+                        text = stringResource(
+                            R.string.calib_save_preset_desc,
+                            currentA4,
+                            currentTemperament
+                        ),
                         fontSize = 12.sp,
                         color = TextSecondary
                     )
@@ -293,7 +307,7 @@ fun CalibrationPresetsCard(
                     OutlinedTextField(
                         value = newPresetName,
                         onValueChange = { newPresetName = it },
-                        label = { Text("Preset Name") },
+                        label = { Text(stringResource(R.string.preset_name)) },
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = CyanAccent,
@@ -315,12 +329,12 @@ fun CalibrationPresetsCard(
                     colors = ButtonDefaults.buttonColors(containerColor = CyanAccent),
                     modifier = Modifier.testTag("confirm_save_preset_btn")
                 ) {
-                    Text("Save Preset", color = SurfaceCard)
+                    Text(stringResource(R.string.save_preset), color = SurfaceCard)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showSaveDialog = false }) {
-                    Text("Cancel", color = TextMuted)
+                    Text(stringResource(R.string.cancel), color = TextMuted)
                 }
             },
             containerColor = SurfaceCard,

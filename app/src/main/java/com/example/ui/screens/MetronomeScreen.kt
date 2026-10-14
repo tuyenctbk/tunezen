@@ -45,7 +45,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.ui.MainViewModel
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
@@ -69,6 +73,18 @@ fun MetronomeScreen(
     val currentBeatState = viewModel.metronomeEngine.currentBeat.collectAsState()
     val currentBeat = currentBeatState.value
 
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.metronomeEngine.stop()
+        }
+    }
+
+    val beatScale by animateFloatAsState(
+        targetValue = if (isPlaying) (if (currentBeat == 1) 1.05f else 1.02f) else 1.0f,
+        animationSpec = spring(dampingRatio = 0.5f, stiffness = 600f),
+        label = "metronomeBeatScale"
+    )
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -89,29 +105,30 @@ fun MetronomeScreen(
         ) {
             Icon(
                 imageVector = Icons.Default.Speed,
-                contentDescription = "Metronome",
+                contentDescription = stringResource(R.string.metronome_title),
                 tint = CyanAccent,
                 modifier = Modifier.size(24.dp)
             )
             Column {
                 Text(
-                    text = "Precision Metronome",
+                    text = stringResource(R.string.metronome_title),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
                 Text(
-                    text = "Acoustic rhythm & tempo trainer",
+                    text = stringResource(R.string.metronome_desc),
                     fontSize = 12.sp,
                     color = TextMuted
                 )
             }
         }
 
-        // Circular Pulse Ring & Large BPM Counter Display
+        // Circular Pulse Ring & Large BPM Counter Display with Dynamic Scaling
         Box(
             modifier = Modifier
                 .size(220.dp)
+                .scale(beatScale)
                 .clip(CircleShape)
                 .background(SurfaceCard)
                 .border(
@@ -130,7 +147,7 @@ fun MetronomeScreen(
                     color = if (isPlaying) CyanAccent else TextPrimary
                 )
                 Text(
-                    text = "BPM",
+                    text = stringResource(R.string.metronome_bpm_unit),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 2.sp,
@@ -178,7 +195,7 @@ fun MetronomeScreen(
                     .background(SurfaceCard)
                     .border(1.dp, SurfaceBorder, RoundedCornerShape(10.dp))
             ) {
-                Icon(Icons.Default.Remove, contentDescription = "Sub 1 BPM", tint = TextPrimary)
+                Icon(Icons.Default.Remove, contentDescription = "-1 BPM", tint = TextPrimary)
             }
             IconButton(
                 onClick = { viewModel.metronomeEngine.setBpm(bpm + 1) },
@@ -187,7 +204,7 @@ fun MetronomeScreen(
                     .background(SurfaceCard)
                     .border(1.dp, SurfaceBorder, RoundedCornerShape(10.dp))
             ) {
-                Icon(Icons.Default.Add, contentDescription = "Add 1 BPM", tint = TextPrimary)
+                Icon(Icons.Default.Add, contentDescription = "+1 BPM", tint = TextPrimary)
             }
             IconButton(
                 onClick = { viewModel.metronomeEngine.setBpm(bpm + 5) },
@@ -243,7 +260,7 @@ fun MetronomeScreen(
                         contentDescription = null
                     )
                     Text(
-                        text = if (isPlaying) "STOP METRONOME" else "START METRONOME",
+                        text = if (isPlaying) stringResource(R.string.metronome_stop_button) else stringResource(R.string.metronome_start_button),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp
                     )
@@ -267,7 +284,7 @@ fun MetronomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Icon(Icons.Default.TouchApp, contentDescription = null, tint = CyanAccent, modifier = Modifier.size(18.dp))
-                    Text("TAP TEMPO", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(stringResource(R.string.tap_tempo), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
             }
         }

@@ -32,10 +32,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
 import com.example.ui.theme.OledBackground
@@ -81,7 +83,7 @@ fun ShareAppDialog(
                         )
                     }
                     Text(
-                        text = "Share TuneZen 🎵",
+                        text = stringResource(R.string.share_dialog_title),
                         color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -122,7 +124,7 @@ fun ShareAppDialog(
                             modifier = Modifier.size(24.dp)
                         )
                         Text(
-                            text = "Great pitch accuracy! You've achieved perfect instrument calibration. Share TuneZen with fellow musicians & bandmates!",
+                            text = stringResource(R.string.share_dialog_message),
                             fontSize = 12.sp,
                             color = TextSecondary,
                             lineHeight = 16.sp
@@ -168,7 +170,7 @@ fun ShareAppDialog(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Share with Bandmates",
+                        text = stringResource(R.string.share_dialog_confirm),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -179,10 +181,10 @@ fun ShareAppDialog(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(onClick = onRemindLater) {
-                        Text("Remind Later", fontSize = 11.sp, color = TextMuted)
+                        Text(stringResource(R.string.share_dialog_remind), fontSize = 11.sp, color = TextMuted)
                     }
                     TextButton(onClick = onNeverAskAgain) {
-                        Text("Don't Ask Again", fontSize = 11.sp, color = TextMuted)
+                        Text(stringResource(R.string.share_dialog_never), fontSize = 11.sp, color = TextMuted)
                     }
                 }
             }

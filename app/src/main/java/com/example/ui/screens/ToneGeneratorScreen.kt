@@ -48,6 +48,15 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.audio.MusicUtils
 import com.example.ui.MainViewModel
 import com.example.ui.theme.CyanAccent
@@ -68,10 +77,10 @@ fun ToneGeneratorScreen(
 ) {
     val referenceA4 by viewModel.referenceA4.collectAsState()
     val selectedPreset by viewModel.selectedPreset.collectAsState()
+    val isPlaying by viewModel.toneGeneratorEngine.isPlaying.collectAsState()
 
     var frequencyHz by remember { mutableDoubleStateOf(440.0) }
     var waveType by remember { mutableStateOf("SINE") } // SINE, TRIANGLE, SOFT
-    var isPlaying by remember { mutableStateOf(false) }
     var durationMode by remember { mutableStateOf("INFINITE") } // INFINITE, 3S, 5S
     var selectedOctave by remember { mutableIntStateOf(4) }
     var selectedNoteIndex by remember { mutableIntStateOf(9) } // A is index 9 in C, C#, D...
@@ -79,8 +88,26 @@ fun ToneGeneratorScreen(
     // Ear Training Quiz state
     var earTrainingMode by remember { mutableStateOf(false) }
     var targetQuizNote by remember { mutableStateOf("") }
-    var quizMessage by remember { mutableStateOf("Tap 'Start Ear Quiz' to test your pitch identification!") }
+    val defaultQuizPrompt = stringResource(R.string.tone_gen_quiz_prompt)
+    var quizMessage by remember { mutableStateOf(defaultQuizPrompt) }
     var quizScore by remember { mutableIntStateOf(0) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.toneGeneratorEngine.stopTone()
+        }
+    }
+
+    val infiniteTransition = rememberInfiniteTransition(label = "toneGlow")
+    val glowAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 0.85f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(900, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "glowAlpha"
+    )
 
     val noteInfo = MusicUtils.getClosestNoteInfo(frequencyHz, referenceA4)
 
@@ -88,19 +115,17 @@ fun ToneGeneratorScreen(
         val durationMs = when (durationMode) {
             "3S" -> 3000L
             "5S" -> 5000L
-            else -> 600000L // 10 minutes continuous
+            else -> 600000L // continuous
         }
         viewModel.toneGeneratorEngine.playTone(
             frequencyHz = frequencyHz,
             waveType = waveType,
             durationMs = durationMs
         )
-        isPlaying = true
     }
 
     val stopTone = {
         viewModel.toneGeneratorEngine.stopTone()
-        isPlaying = false
     }
 
     Column(
@@ -123,32 +148,36 @@ fun ToneGeneratorScreen(
         ) {
             Icon(
                 imageVector = Icons.Default.MusicNote,
-                contentDescription = "Tone Generator",
+                contentDescription = stringResource(R.string.tool_tone_gen),
                 tint = CyanAccent,
                 modifier = Modifier.size(24.dp)
             )
             Column {
                 Text(
-                    text = "Reference Tone & Ear Training",
+                    text = stringResource(R.string.tone_gen_title),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
                 Text(
-                    text = "Configurable sine wave generator for manual tuning & ear training",
+                    text = stringResource(R.string.tone_gen_desc),
                     fontSize = 12.sp,
                     color = TextMuted
                 )
             }
         }
 
-        // Central Frequency Display Card
+        // Central Frequency Display Card with Breathing Glow when Playing
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
                 .background(SurfaceCard)
-                .border(1.dp, if (isPlaying) CyanAccent else SurfaceBorder, RoundedCornerShape(20.dp))
+                .border(
+                    width = if (isPlaying) 1.5.dp else 1.dp,
+                    color = if (isPlaying) CyanAccent.copy(alpha = glowAlpha) else SurfaceBorder,
+                    shape = RoundedCornerShape(20.dp)
+                )
                 .padding(20.dp)
                 .testTag("tone_display_card"),
             contentAlignment = Alignment.Center
@@ -170,7 +199,7 @@ fun ToneGeneratorScreen(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Concert A4 = ${referenceA4.toInt()}Hz • Wave: $waveType",
+                    text = stringResource(R.string.tone_gen_concert_info, referenceA4.toInt(), waveType),
                     fontSize = 11.sp,
                     color = TextMuted
                 )
@@ -219,7 +248,7 @@ fun ToneGeneratorScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("FREQUENCY (Hz)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                Text(stringResource(R.string.tone_gen_freq_header), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                 Text("${frequencyHz.roundToInt()} Hz", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = CyanAccent)
             }
             Slider(
@@ -277,7 +306,7 @@ fun ToneGeneratorScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("QUICK NOTE SELECTOR", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                Text(stringResource(R.string.tone_gen_quick_notes), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     listOf(2, 3, 4, 5).forEach { oct ->
                         val isSel = selectedOctave == oct
@@ -416,8 +445,8 @@ fun ToneGeneratorScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("EAR TRAINING PITCH QUIZ", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
-                Text("Score: $quizScore", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = EmeraldInTune)
+                Text(stringResource(R.string.tone_gen_quiz_title), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                Text(stringResource(R.string.tone_gen_quiz_score, quizScore), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = EmeraldInTune)
             }
             Text(
                 text = quizMessage,
@@ -443,7 +472,7 @@ fun ToneGeneratorScreen(
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("PLAY RANDOM QUIZ TONE", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Text(stringResource(R.string.tone_gen_quiz_play_tone), fontWeight = FontWeight.Bold, fontSize = 11.sp)
                 }
             }
 
@@ -500,7 +529,7 @@ fun ToneGeneratorScreen(
                     contentDescription = null
                 )
                 Text(
-                    text = if (isPlaying) "STOP REFERENCE TONE" else "PLAY REFERENCE TONE",
+                    text = if (isPlaying) stringResource(R.string.tone_gen_stop_button) else stringResource(R.string.tone_gen_play_button),
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
                 )

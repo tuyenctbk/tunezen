@@ -5,6 +5,8 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Base Obsidian Deep Studio Gradient -->
     <path
         android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
@@ -14,24 +16,42 @@
                 android:endX="108"
                 android:endY="108"
                 android:type="linear">
-                <item android:offset="0" android:color="#09131C" />
-                <item android:offset="0.5" android:color="#0B1C22" />
-                <item android:offset="1" android:color="#05281E" />
+                <item android:offset="0.0" android:color="#050C12" />
+                <item android:offset="0.5" android:color="#0A1820" />
+                <item android:offset="1.0" android:color="#04221A" />
             </gradient>
         </aapt:attr>
     </path>
+
+    <!-- Ambient Center Radial Glow -->
     <path
-        android:pathData="M54,54m-38,0a38,38 0 1,1 76,0a38,38 0 1,1 -76,0">
+        android:pathData="M54,54m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="16"
-                android:startY="16"
-                android:endX="92"
-                android:endY="92"
-                android:type="linear">
-                <item android:offset="0" android:color="#132B36" />
-                <item android:offset="1" android:color="#0B3C2D" />
+                android:gradientRadius="46"
+                android:centerX="54"
+                android:centerY="54"
+                android:type="radial">
+                <item android:offset="0.0" android:color="#3300FFB2" />
+                <item android:offset="0.4" android:color="#1A00E5FF" />
+                <item android:offset="1.0" android:color="#00000000" />
             </gradient>
         </aapt:attr>
     </path>
+
+    <!-- Concentric Sub-audible Acoustic Rings -->
+    <path
+        android:strokeColor="#1200E5FF"
+        android:strokeWidth="1.2"
+        android:pathData="M54,54m-38,0a38,38 0 1,1 76,0a38,38 0 1,1 -76,0" />
+
+    <path
+        android:strokeColor="#1800FFB2"
+        android:strokeWidth="1.0"
+        android:pathData="M54,54m-28,0a28,28 0 1,1 56,0a28,28 0 1,1 -56,0" />
+
+    <path
+        android:strokeColor="#1F00FFB2"
+        android:strokeWidth="0.8"
+        android:pathData="M54,54m-18,0a18,18 0 1,1 36,0a18,18 0 1,1 -36,0" />
 </vector>

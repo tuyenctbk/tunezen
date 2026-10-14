@@ -32,8 +32,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.ui.theme.AmberFlat
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
@@ -67,14 +69,14 @@ fun ReferencePitchBar(
     modifier: Modifier = Modifier
 ) {
     val standardCategory = when {
-        abs(referenceA4 - 440.0) < 0.05 -> "Standard Concert Pitch (440.0 Hz)"
-        abs(referenceA4 - 432.0) < 0.05 -> "Verdi / Scientific Pitch (432.0 Hz)"
-        abs(referenceA4 - 415.0) < 0.05 -> "Baroque Tuning (415.0 Hz)"
-        abs(referenceA4 - 442.0) < 0.05 -> "European Symphonic (442.0 Hz)"
-        abs(referenceA4 - 444.0) < 0.05 -> "High Chamber Pitch (444.0 Hz)"
-        referenceA4 < 432.0 -> "Low Historical Tuning (${String.format("%.1f", referenceA4)} Hz)"
-        referenceA4 > 444.0 -> "High Orchestra Pitch (${String.format("%.1f", referenceA4)} Hz)"
-        else -> "Custom Calibrated Pitch (${String.format("%.1f", referenceA4)} Hz)"
+        abs(referenceA4 - 440.0) < 0.05 -> stringResource(R.string.pitch_category_concert)
+        abs(referenceA4 - 432.0) < 0.05 -> stringResource(R.string.pitch_category_verdi)
+        abs(referenceA4 - 415.0) < 0.05 -> stringResource(R.string.pitch_category_baroque)
+        abs(referenceA4 - 442.0) < 0.05 -> stringResource(R.string.pitch_category_european)
+        abs(referenceA4 - 444.0) < 0.05 -> stringResource(R.string.pitch_category_chamber)
+        referenceA4 < 432.0 -> stringResource(R.string.pitch_category_low, String.format("%.1f", referenceA4))
+        referenceA4 > 444.0 -> stringResource(R.string.pitch_category_high, String.format("%.1f", referenceA4))
+        else -> stringResource(R.string.pitch_category_custom, String.format("%.1f", referenceA4))
     }
 
     Card(
@@ -113,7 +115,7 @@ fun ReferencePitchBar(
                     )
                     Column {
                         Text(
-                            text = "REFERENCE PITCH CALIBRATION (A4)",
+                            text = stringResource(R.string.ref_pitch_calibration_title),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -182,9 +184,9 @@ fun ReferencePitchBar(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("430.0 Hz (Low)", fontSize = 10.sp, color = TextMuted)
-                    Text("440.0 Hz (Concert)", fontSize = 10.sp, color = CyanAccent, fontWeight = FontWeight.Bold)
-                    Text("450.0 Hz (High)", fontSize = 10.sp, color = TextMuted)
+                    Text(stringResource(R.string.pitch_slider_low_label), fontSize = 10.sp, color = TextMuted)
+                    Text(stringResource(R.string.pitch_slider_concert_label), fontSize = 10.sp, color = CyanAccent, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.pitch_slider_high_label), fontSize = 10.sp, color = TextMuted)
                 }
 
                 Slider(
@@ -220,7 +222,7 @@ fun ReferencePitchBar(
                         .testTag("pitch_sub_1hz"),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("-1.0 Hz", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
+                    Text(stringResource(R.string.pitch_sub_1hz), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
                 }
 
                 // -0.1 Hz
@@ -235,7 +237,7 @@ fun ReferencePitchBar(
                         .testTag("pitch_sub_01hz"),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("-0.1 Hz", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
+                    Text(stringResource(R.string.pitch_sub_01hz), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
                 }
 
                 // Reset (440 Hz)
@@ -261,7 +263,7 @@ fun ReferencePitchBar(
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
-                            text = "Reset 440",
+                            text = stringResource(R.string.reset_440),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (abs(referenceA4 - 440.0) < 0.05) TextMuted else EmeraldInTune
@@ -281,7 +283,7 @@ fun ReferencePitchBar(
                         .testTag("pitch_add_01hz"),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("+0.1 Hz", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
+                    Text(stringResource(R.string.pitch_add_01hz), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
                 }
 
                 // +1.0 Hz
@@ -296,7 +298,7 @@ fun ReferencePitchBar(
                         .testTag("pitch_add_1hz"),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("+1.0 Hz", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
+                    Text(stringResource(R.string.pitch_add_1hz), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
                 }
             }
 
@@ -323,7 +325,7 @@ fun ReferencePitchBar(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "Hear Reference Tone (A4 = ${String.format("%.1f Hz", referenceA4)})",
+                            text = stringResource(R.string.hear_ref_tone_format, String.format("%.1f Hz", referenceA4)),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = CyanAccent
@@ -333,7 +335,7 @@ fun ReferencePitchBar(
             }
 
             Text(
-                text = "Adjusting concert pitch A4 recalibrates target frequencies, note mapping, and tone generator output across all instrument presets in real time.",
+                text = stringResource(R.string.ref_pitch_info_desc),
                 fontSize = 11.sp,
                 color = TextMuted,
                 lineHeight = 15.sp

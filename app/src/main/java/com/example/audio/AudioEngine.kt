@@ -65,8 +65,9 @@ class AudioEngine(
                         if (readSize > 0) {
                             _rawAudioFlow.value = pcmBuffer.copyOf(readSize)
                             onAudioFrameListener?.invoke(pcmBuffer, readSize)
+                        } else {
+                            delay(10)
                         }
-                        delay(20) // ~50 fps update rate
                     }
                 }
             }

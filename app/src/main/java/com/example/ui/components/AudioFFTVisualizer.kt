@@ -20,8 +20,10 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
 import com.example.ui.theme.SurfaceBorder
@@ -63,7 +65,7 @@ fun AudioFFTVisualizer(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "REAL-TIME SPECTRUM ANALYZER (FFT)",
+                    text = stringResource(R.string.fft_visualizer_title),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextMuted,
@@ -72,7 +74,7 @@ fun AudioFFTVisualizer(
 
                 val activeColor = if (isPitchDetected) palette.inTuneColor else palette.primaryNeedleColor
                 Text(
-                    text = if (isPitchDetected) "SIGNAL LOCKED" else "MONITORING",
+                    text = if (isPitchDetected) stringResource(R.string.signal_locked) else stringResource(R.string.signal_monitoring),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = activeColor,

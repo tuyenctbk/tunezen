@@ -26,10 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.model.InstrumentPreset
 import com.example.model.TuningString
 import com.example.ui.theme.CyanAccent
@@ -61,7 +63,7 @@ fun StringSelectorRow(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "AUTO CHROMATIC MODE — Detects any note automatically",
+                text = stringResource(R.string.auto_chromatic_mode_desc),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 color = TextSecondary
@@ -83,7 +85,7 @@ fun StringSelectorRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "TARGET STRINGS (${preset.name})",
+                text = stringResource(R.string.target_strings_format, preset.name),
                 fontSize = 11.sp,
                 color = TextMuted,
                 letterSpacing = 1.sp
@@ -91,7 +93,7 @@ fun StringSelectorRow(
 
             if (selectedString != null) {
                 Text(
-                    text = "Clear Lock",
+                    text = stringResource(R.string.clear_lock),
                     fontSize = 12.sp,
                     color = CyanAccent,
                     fontWeight = FontWeight.SemiBold,
@@ -146,7 +148,7 @@ fun StringSelectorRow(
                                 color = if (isSelected) CyanAccent else if (isMatched) EmeraldInTune else TextPrimary
                             )
                             Text(
-                                text = "String ${str.stringIndex}",
+                                text = stringResource(R.string.string_index_format, str.stringIndex),
                                 fontSize = 10.sp,
                                 color = TextMuted
                             )

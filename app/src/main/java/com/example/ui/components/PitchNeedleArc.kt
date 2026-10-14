@@ -45,7 +45,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import com.example.R
+import com.example.tunezen.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -329,7 +329,7 @@ fun PitchNeedleArc(
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
                         Text(
-                            text = "DETECTED FREQUENCY",
+                            text = stringResource(R.string.detected_frequency),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -356,7 +356,7 @@ fun PitchNeedleArc(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     ) {
                         Text(
-                            text = "DELTA",
+                            text = stringResource(R.string.delta_frequency),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -380,7 +380,7 @@ fun PitchNeedleArc(
 
                     Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f).padding(start = 6.dp)) {
                         Text(
-                            text = "TARGET FREQUENCY",
+                            text = stringResource(R.string.target_frequency),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -409,7 +409,7 @@ fun PitchNeedleArc(
                     } else 0
 
                     Text(
-                        text = "SIGNAL CLARITY: $clarityPercent%",
+                        text = stringResource(R.string.signal_clarity_format, clarityPercent),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Medium,
                         color = if (clarityPercent > 70) EmeraldInTune else TextMuted,
@@ -417,10 +417,10 @@ fun PitchNeedleArc(
                     )
 
                     val statusLabel = when {
-                        !pitchResult.isPitchDetected -> "LISTENING..."
-                        pitchResult.inTune -> "IN TUNE"
-                        pitchResult.centsOffset < 0 -> "FLAT"
-                        else -> "SHARP"
+                        !pitchResult.isPitchDetected -> stringResource(R.string.tuning_status_listening)
+                        pitchResult.inTune -> stringResource(R.string.tuning_status_in_tune)
+                        pitchResult.centsOffset < 0 -> stringResource(R.string.tuning_status_flat)
+                        else -> stringResource(R.string.tuning_status_sharp)
                     }
 
                     Text(

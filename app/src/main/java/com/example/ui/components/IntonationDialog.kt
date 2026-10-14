@@ -33,10 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.model.PitchResult
 import com.example.ui.theme.AmberFlat
 import com.example.ui.theme.CyanAccent
@@ -73,7 +75,7 @@ fun IntonationDialog(
                     tint = CyanAccent,
                     modifier = Modifier.size(20.dp)
                 )
-                Text("Intonation Diagnostic Tool", color = TextPrimary, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.intonation_tool_title), color = TextPrimary, fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -81,13 +83,13 @@ fun IntonationDialog(
                 when (step) {
                     1 -> {
                         Text(
-                            text = "Step 1: Pluck Open String",
+                            text = stringResource(R.string.intonation_step1_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = CyanAccent
                         )
                         Text(
-                            text = "Pluck open string and hold steady until frequency stabilizes.",
+                            text = stringResource(R.string.intonation_step1_desc),
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
@@ -101,7 +103,7 @@ fun IntonationDialog(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = if (pitchResult.isPitchDetected) String.format("%.2f Hz", pitchResult.frequency) else "Listening...",
+                                    text = if (pitchResult.isPitchDetected) String.format("%.2f Hz", pitchResult.frequency) else stringResource(R.string.intonation_listening),
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Monospace,
@@ -120,13 +122,13 @@ fun IntonationDialog(
 
                     2 -> {
                         Text(
-                            text = "Step 2: Press & Pluck 12th Fret",
+                            text = stringResource(R.string.intonation_step2_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = CyanAccent
                         )
                         Text(
-                            text = "Press down at the 12th fret (or touch 12th harmonic) and pluck string.",
+                            text = stringResource(R.string.intonation_step2_desc),
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
@@ -140,7 +142,7 @@ fun IntonationDialog(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = if (pitchResult.isPitchDetected) String.format("%.2f Hz", pitchResult.frequency) else "Listening...",
+                                    text = if (pitchResult.isPitchDetected) String.format("%.2f Hz", pitchResult.frequency) else stringResource(R.string.intonation_listening),
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Monospace,
@@ -165,7 +167,7 @@ fun IntonationDialog(
                         val isGood = abs(centsError) <= 4.0
 
                         Text(
-                            text = "Diagnostic Report",
+                            text = stringResource(R.string.intonation_report_title),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isGood) EmeraldInTune else AmberFlat
@@ -177,15 +179,15 @@ fun IntonationDialog(
                         ) {
                             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("Open String:", fontSize = 12.sp, color = TextMuted)
+                                    Text(stringResource(R.string.intonation_open_string_label), fontSize = 12.sp, color = TextMuted)
                                     Text(String.format("%.2f Hz", openFreq), fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = TextPrimary)
                                 }
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("12th Fret Note:", fontSize = 12.sp, color = TextMuted)
+                                    Text(stringResource(R.string.intonation_fret12_label), fontSize = 12.sp, color = TextMuted)
                                     Text(String.format("%.2f Hz", fretted12Freq), fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = TextPrimary)
                                 }
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("Intonation Error:", fontSize = 12.sp, color = TextMuted)
+                                    Text(stringResource(R.string.intonation_error_label), fontSize = 12.sp, color = TextMuted)
                                     Text(String.format("%+.1f Cents", centsError), fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = if (isGood) EmeraldInTune else RubySharp)
                                 }
                             }
@@ -194,13 +196,13 @@ fun IntonationDialog(
                         if (isGood) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = EmeraldInTune, modifier = Modifier.size(16.dp))
-                                Text("Intonation Excellent! Bridge saddle & neck setup optimal.", fontSize = 11.sp, color = EmeraldInTune)
+                                Text(stringResource(R.string.intonation_excellent_report), fontSize = 11.sp, color = EmeraldInTune)
                             }
                         } else {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Icon(Icons.Default.Warning, contentDescription = null, tint = AmberFlat, modifier = Modifier.size(16.dp))
                                 Text(
-                                    text = if (centsError > 0) "Intonation Sharp: Move bridge saddle backward or replace old string." else "Intonation Flat: Move bridge saddle forward.",
+                                    text = if (centsError > 0) stringResource(R.string.intonation_sharp_report) else stringResource(R.string.intonation_flat_report),
                                     fontSize = 11.sp,
                                     color = AmberFlat
                                 )
@@ -224,7 +226,7 @@ fun IntonationDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = CyanAccent, contentColor = OledBackground),
                         modifier = Modifier.testTag("intonation_step1_confirm")
                     ) {
-                        Text("Capture Open Pitch", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.capture_open_pitch), fontWeight = FontWeight.Bold)
                     }
                 }
                 2 -> {
@@ -239,7 +241,7 @@ fun IntonationDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = CyanAccent, contentColor = OledBackground),
                         modifier = Modifier.testTag("intonation_step2_confirm")
                     ) {
-                        Text("Capture 12th Fret Pitch", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.capture_12th_pitch), fontWeight = FontWeight.Bold)
                     }
                 }
                 3 -> {
@@ -247,14 +249,14 @@ fun IntonationDialog(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(containerColor = CyanAccent, contentColor = OledBackground)
                     ) {
-                        Text("Done", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.done), fontWeight = FontWeight.Bold)
                     }
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextSecondary)
+                Text(stringResource(R.string.cancel), color = TextSecondary)
             }
         }
     )

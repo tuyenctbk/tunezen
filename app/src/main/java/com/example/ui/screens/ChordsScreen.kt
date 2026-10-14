@@ -36,7 +36,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.ui.MainViewModel
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
@@ -79,6 +81,12 @@ fun ChordsScreen(
 ) {
     var selectedInstrument by remember { mutableStateOf("Ukulele") }
 
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.toneGeneratorEngine.stopTone()
+        }
+    }
+
     val filteredChords = remember(selectedInstrument) {
         DEFAULT_CHORDS.filter { it.instrument == selectedInstrument }
     }
@@ -100,19 +108,19 @@ fun ChordsScreen(
         ) {
             Icon(
                 imageVector = Icons.Default.GridOn,
-                contentDescription = "Chords",
+                contentDescription = stringResource(R.string.tab_chords),
                 tint = CyanAccent,
                 modifier = Modifier.size(24.dp)
             )
             Column {
                 Text(
-                    text = "Chord Library & Tones",
+                    text = stringResource(R.string.chords_title),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
                 Text(
-                    text = "Finger placement diagrams & audio reference",
+                    text = stringResource(R.string.chords_desc),
                     fontSize = 12.sp,
                     color = TextMuted
                 )
@@ -120,24 +128,28 @@ fun ChordsScreen(
         }
 
         // Instrument Filter Pills (Ukulele vs Guitar)
+        val instrumentOptions = listOf(
+            "Ukulele" to stringResource(R.string.instrument_ukulele),
+            "Guitar" to stringResource(R.string.instrument_guitar)
+        )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf("Ukulele", "Guitar").forEach { inst ->
-                val isSelected = selectedInstrument == inst
+            instrumentOptions.forEach { (instKey, instLabel) ->
+                val isSelected = selectedInstrument == instKey
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (isSelected) CyanAccent.copy(alpha = 0.2f) else SurfaceCard)
                         .border(1.dp, if (isSelected) CyanAccent else SurfaceBorder, RoundedCornerShape(10.dp))
-                        .clickable { selectedInstrument = inst }
+                        .clickable { selectedInstrument = instKey }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = inst,
+                        text = instLabel,
                         fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = if (isSelected) CyanAccent else TextSecondary
@@ -186,7 +198,7 @@ fun ChordsScreen(
                             )
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "Play Chord Tone",
+                                contentDescription = stringResource(R.string.chords_play_tone),
                                 tint = CyanAccent,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -210,7 +222,7 @@ fun ChordsScreen(
                         }
 
                         Text(
-                            text = "Tap to listen tone",
+                            text = stringResource(R.string.chords_tap_listen),
                             fontSize = 10.sp,
                             color = TextMuted
                         )

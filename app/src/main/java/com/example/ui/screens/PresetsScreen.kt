@@ -49,6 +49,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.audio.MusicUtils
 import com.example.model.InstrumentPreset
 import com.example.model.TuningString
@@ -87,7 +89,7 @@ fun PresetsScreen(
                 contentColor = OledBackground,
                 modifier = Modifier.testTag("add_custom_preset_fab")
             ) {
-                Icon(imageVector = Icons.Default.Add, contentDescription = "Add Custom Tuning")
+                Icon(imageVector = Icons.Default.Add, contentDescription = stringResource(R.string.add_custom_tuning))
             }
         }
     ) { innerPadding ->
@@ -112,19 +114,19 @@ fun PresetsScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.LibraryMusic,
-                        contentDescription = "Presets",
+                        contentDescription = stringResource(R.string.tab_presets),
                         tint = CyanAccent,
                         modifier = Modifier.size(24.dp)
                     )
                     Column {
                         Text(
-                            text = "Instrument Presets",
+                            text = stringResource(R.string.presets_title),
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
                         Text(
-                            text = "Select an instrument tuning or create custom temperaments",
+                            text = stringResource(R.string.presets_desc),
                             fontSize = 12.sp,
                             color = TextMuted
                         )
@@ -255,12 +257,12 @@ fun CreateCustomPresetDialog(
         onDismissRequest = onDismiss,
         containerColor = SurfaceCard,
         title = {
-            Text("Create Custom Tuning", color = TextPrimary, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.create_custom_tuning), color = TextPrimary, fontWeight = FontWeight.Bold)
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    "Enter preset name and string notes (e.g. E2, A2, D3, G3, B3, E4 or G4, C4, E4, A4):",
+                    stringResource(R.string.custom_tuning_prompt),
                     fontSize = 12.sp,
                     color = TextSecondary
                 )
@@ -268,7 +270,7 @@ fun CreateCustomPresetDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Preset Name") },
+                    label = { Text(stringResource(R.string.preset_name)) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = CyanAccent,
                         unfocusedBorderColor = SurfaceBorder,
@@ -281,7 +283,7 @@ fun CreateCustomPresetDialog(
                 OutlinedTextField(
                     value = notesInput,
                     onValueChange = { notesInput = it },
-                    label = { Text("String Notes (comma separated)") },
+                    label = { Text(stringResource(R.string.preset_notes_comma)) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = CyanAccent,
                         unfocusedBorderColor = SurfaceBorder,
@@ -309,12 +311,12 @@ fun CreateCustomPresetDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = CyanAccent, contentColor = OledBackground),
                 modifier = Modifier.testTag("save_custom_preset_button")
             ) {
-                Text("Save Preset", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.save_preset), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextSecondary)
+                Text(stringResource(R.string.cancel), color = TextSecondary)
             }
         }
     )

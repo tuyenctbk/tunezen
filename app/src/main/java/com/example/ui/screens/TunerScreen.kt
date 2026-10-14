@@ -177,7 +177,7 @@ fun TunerScreen(
                         letterSpacing = 1.5.sp
                     )
                     Text(
-                        text = "TuneZen",
+                        text = stringResource(R.string.app_name),
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Medium,
                         color = TextPrimary
@@ -209,7 +209,7 @@ fun TunerScreen(
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
-                                text = "Tour",
+                                text = stringResource(R.string.tour_chip),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = CyanAccent
@@ -219,7 +219,7 @@ fun TunerScreen(
 
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = "REF. PITCH",
+                            text = stringResource(R.string.ref_pitch_label),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextMuted,
@@ -283,7 +283,7 @@ fun TunerScreen(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "TUNING INSTRUMENT",
+                                text = stringResource(R.string.tuning_instrument_label),
                                 fontSize = 10.sp,
                                 color = TextMuted,
                                 letterSpacing = 1.sp,
@@ -308,7 +308,7 @@ fun TunerScreen(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "Change",
+                            text = stringResource(R.string.change),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = CyanAccent,
@@ -348,7 +348,11 @@ fun TunerScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf("NEEDLE" to "Needle Arc", "STROBE" to "Strobe Wheel", "VOCAL_GRAPH" to "Pitch Curve").forEach { (modeKey, label) ->
+            listOf(
+                "NEEDLE" to stringResource(R.string.tuner_mode_needle),
+                "STROBE" to stringResource(R.string.tuner_mode_strobe),
+                "VOCAL_GRAPH" to stringResource(R.string.tuner_mode_pitch_curve)
+            ).forEach { (modeKey, label) ->
                 val isSelected = tunerDisplayMode == modeKey
                 Box(
                     modifier = Modifier
@@ -388,7 +392,7 @@ fun TunerScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "TUNING TEMPERAMENT ⚙",
+                    text = stringResource(R.string.tuning_temperament_label),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextMuted,
@@ -396,11 +400,11 @@ fun TunerScreen(
                 )
                 Text(
                     text = when (selectedTemperament) {
-                        "JUST" -> "Just Intonation"
-                        "PYTHAGOREAN" -> "Pythagorean"
-                        "MEANTONE" -> "1/4-Comma Meantone"
-                        "CHROMATIC" -> "Chromatic"
-                        else -> "12-TET Standard"
+                        "JUST" -> stringResource(R.string.temperament_just)
+                        "PYTHAGOREAN" -> stringResource(R.string.temperament_pythagorean)
+                        "MEANTONE" -> stringResource(R.string.temperament_meantone)
+                        "CHROMATIC" -> stringResource(R.string.temperament_chromatic)
+                        else -> stringResource(R.string.temperament_12tet_standard)
                     },
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -414,11 +418,11 @@ fun TunerScreen(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 listOf(
-                    "STANDARD" to "Standard",
-                    "CHROMATIC" to "Chromatic",
-                    "JUST" to "Just",
-                    "PYTHAGOREAN" to "Pythag.",
-                    "MEANTONE" to "Meantone"
+                    "STANDARD" to stringResource(R.string.temperament_standard_short),
+                    "CHROMATIC" to stringResource(R.string.temperament_chromatic),
+                    "JUST" to stringResource(R.string.temperament_just_short),
+                    "PYTHAGOREAN" to stringResource(R.string.temperament_pythagorean_short),
+                    "MEANTONE" to stringResource(R.string.temperament_meantone_short)
                 ).forEach { (key, label) ->
                     val isSel = selectedTemperament == key
                     Box(
@@ -488,7 +492,7 @@ fun TunerScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "AUDIO SIGNAL ANALYSIS",
+                text = stringResource(R.string.audio_signal_analysis),
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextMuted,
@@ -499,7 +503,10 @@ fun TunerScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                listOf("FFT", "WAVE").forEach { type ->
+                listOf(
+                    "FFT" to stringResource(R.string.visualizer_spectrum_fft),
+                    "WAVE" to stringResource(R.string.visualizer_waveform)
+                ).forEach { (type, label) ->
                     val isSelected = bottomVisualizerType == type
                     Box(
                         modifier = Modifier
@@ -512,7 +519,7 @@ fun TunerScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = if (type == "FFT") "SPECTRUM (FFT)" else "WAVEFORM",
+                            text = label,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isSelected) palette.primaryNeedleColor else TextSecondary

@@ -12,10 +12,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.data.TuningHistoryEntity
 import com.example.ui.theme.TunerThemePalettes
 import com.example.ui.theme.TextMuted
@@ -78,7 +80,7 @@ fun TuningConsistencyLogCard(
             ) {
                 Column {
                     Text(
-                        text = "TRACK CONSISTENCY",
+                        text = stringResource(R.string.track_consistency_title),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextMuted,
@@ -98,7 +100,7 @@ fun TuningConsistencyLogCard(
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Text(
-                        text = "LAST ${recentPitches.size} LOGS",
+                        text = stringResource(R.string.last_n_logs_format, recentPitches.size),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = consistencyColor
@@ -115,7 +117,7 @@ fun TuningConsistencyLogCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Tune an instrument to start tracking consistency",
+                        text = stringResource(R.string.track_consistency_empty),
                         fontSize = 12.sp,
                         color = TextMuted
                     )

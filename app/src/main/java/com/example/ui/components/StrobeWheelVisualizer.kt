@@ -32,10 +32,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.model.PitchResult
 import com.example.ui.theme.AmberFlat
 import com.example.ui.theme.CyanAccent
@@ -101,14 +103,14 @@ fun StrobeWheelVisualizer(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "VIRTUAL STROBE TUNER",
+                    text = stringResource(R.string.strobe_tuner_title),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextMuted,
                     letterSpacing = 1.2.sp
                 )
                 Text(
-                    text = if (pitchResult.inTune) "LOCKED 0.0c" else String.format("%+.1fc", pitchResult.centsOffset),
+                    text = if (pitchResult.inTune) stringResource(R.string.strobe_locked) else String.format("%+.1fc", pitchResult.centsOffset),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,

@@ -47,9 +47,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
 import com.example.ui.theme.OledBackground
@@ -257,7 +259,7 @@ fun OnboardingTourOverlay(
 
                             Column {
                                 Text(
-                                    text = "INTERACTIVE TOUR • STEP ${stepData.stepIndex + 1} OF ${TOUR_STEPS.size}",
+                                    text = stringResource(R.string.tour_step_format, stepData.stepIndex + 1, TOUR_STEPS.size),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = TextMuted,
@@ -376,14 +378,14 @@ fun OnboardingTourOverlay(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Back", fontSize = 12.sp, color = TextSecondary)
+                                Text(stringResource(R.string.tour_back), fontSize = 12.sp, color = TextSecondary)
                             }
                         } else {
                             TextButton(
                                 onClick = onCompleteTour,
                                 modifier = Modifier.testTag("tour_skip_btn")
                             ) {
-                                Text("Skip Tour", fontSize = 12.sp, color = TextMuted)
+                                Text(stringResource(R.string.tour_skip), fontSize = 12.sp, color = TextMuted)
                             }
                         }
 
@@ -416,7 +418,7 @@ fun OnboardingTourOverlay(
                             modifier = Modifier.testTag("tour_next_btn")
                         ) {
                             Text(
-                                text = if (stepData.stepIndex < TOUR_STEPS.size - 1) "Next Step" else "Got It!",
+                                text = if (stepData.stepIndex < TOUR_STEPS.size - 1) stringResource(R.string.tour_next) else stringResource(R.string.tour_got_it),
                                 color = OledBackground,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp

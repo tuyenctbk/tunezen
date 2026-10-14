@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.ui.MainViewModel
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.OledBackground
@@ -55,12 +57,16 @@ fun ToolsScreen(
         ) {
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Minimalist Tool Segment Selector (Metronome, Tone Generator, Chord Library)
+            val toolTabs = listOf(
+                "⏱️ " + stringResource(R.string.tool_metronome),
+                "🎵 " + stringResource(R.string.tool_tone_gen),
+                "🎼 " + stringResource(R.string.tool_chords)
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                listOf("⏱️ Metronome", "🎵 Tone Gen", "🎼 Chords").forEachIndexed { index, label ->
+                toolTabs.forEachIndexed { index, label ->
                     val isSelected = selectedToolTab == index
                     Box(
                         modifier = Modifier

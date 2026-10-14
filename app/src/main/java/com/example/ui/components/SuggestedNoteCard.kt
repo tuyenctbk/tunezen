@@ -24,10 +24,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.model.PitchResult
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
@@ -81,7 +83,7 @@ fun SuggestedNoteCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
-                        text = "AUTOMATIC NOTE SUGGESTION",
+                        text = stringResource(R.string.suggested_note_title),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextMuted,
@@ -175,7 +177,7 @@ fun SuggestedNoteCard(
                 )
             } else {
                 Text(
-                    text = "Sing or play a note to auto-detect closest standard musical pitch",
+                    text = stringResource(R.string.suggested_note_empty),
                     fontSize = 11.sp,
                     color = TextMuted
                 )

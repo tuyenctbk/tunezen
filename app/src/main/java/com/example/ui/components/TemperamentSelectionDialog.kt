@@ -38,10 +38,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tunezen.R
 import com.example.audio.MusicUtils
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.EmeraldInTune
@@ -140,7 +142,7 @@ fun TemperamentSelectionDialog(
                         )
                     }
                     Text(
-                        text = "Custom Temperaments",
+                        text = stringResource(R.string.custom_temperaments_title),
                         color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -166,7 +168,7 @@ fun TemperamentSelectionDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Select a mathematical scale temperament to adjust target frequency ratios:",
+                    text = stringResource(R.string.temperament_dialog_desc),
                     fontSize = 12.sp,
                     color = TextSecondary
                 )
@@ -244,7 +246,7 @@ fun TemperamentSelectionDialog(
                                     modifier = Modifier.size(12.dp)
                                 )
                                 Text(
-                                    text = "Ideal for: ${info.idealFor}",
+                                    text = stringResource(R.string.ideal_for_format, info.idealFor),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = TextMuted
@@ -269,7 +271,7 @@ fun TemperamentSelectionDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Apply Temperament",
+                    text = stringResource(R.string.apply_temperament),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )
