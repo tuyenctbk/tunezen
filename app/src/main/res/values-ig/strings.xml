@@ -282,4 +282,17 @@
     <string name="in_app_update_btn_restart">Malitegharịa</string>
     <string name="in_app_update_btn_dismiss">Mechie</string>
     <string name="in_app_update_installing">Na-awụnye mmelite…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Tụlee ngwa a</string>
+    <string name="in_app_rate_desc">Hapụ nyocha na Google Play</string>
+    <string name="in_app_share_title">Kekọrịta na enyi</string>
+    <string name="in_app_share_desc">Kwado ngwa a nye ndị enyi na ezinụlọ</string>
+    <string name="in_app_share_chooser_title">Kekọrịta ngwa site na</string>
+    <string name="in_app_share_message">Lelee %1$s! Budata na Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nE kekọrịtara site na %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Kekọrịta na enyi</string>
+    <string name="in_app_share_banner_desc">Nyere ndị ọzọ aka ịchọta ngwa a na Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Kekọrịta</string>
+    <string name="in_app_share_banner_btn_not_now">Ọ bụghị ugbu a</string>
 </resources>

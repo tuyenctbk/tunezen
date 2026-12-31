@@ -282,4 +282,17 @@
     <string name="in_app_update_btn_restart">Atosaigh</string>
     <string name="in_app_update_btn_dismiss">Dún</string>
     <string name="in_app_update_installing">Nuashonrú á shuiteáil…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Rátaigh an aip seo</string>
+    <string name="in_app_rate_desc">Fág léirmheas ar Google Play</string>
+    <string name="in_app_share_title">Roinn le cara</string>
+    <string name="in_app_share_desc">Mol an aip seo do chairde agus do theaghlach</string>
+    <string name="in_app_share_chooser_title">Roinn an aip trí</string>
+    <string name="in_app_share_message">Féach ar %1$s! Íoslódáil ar Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nRoinnte trí %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Roinn le cara</string>
+    <string name="in_app_share_banner_desc">Cuidigh le daoine eile an aip seo a fháil ar Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Roinn</string>
+    <string name="in_app_share_banner_btn_not_now">Ní anois</string>
 </resources>

@@ -282,4 +282,17 @@
     <string name="in_app_update_btn_restart">Sake kunnawa</string>
     <string name="in_app_update_btn_dismiss">Rufe</string>
     <string name="in_app_update_installing">Ana shigar da sabuntawa…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Yi wa wannan app ƙima</string>
+    <string name="in_app_rate_desc">Bar bita a Google Play</string>
+    <string name="in_app_share_title">Raba wa aboki</string>
+    <string name="in_app_share_desc">Ba da shawarar wannan app ga abokai da dangi</string>
+    <string name="in_app_share_chooser_title">Raba app ta</string>
+    <string name="in_app_share_message">Duba %1$s! Sauke a Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nAn raba ta %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Raba wa aboki</string>
+    <string name="in_app_share_banner_desc">Taimaka wa wasu su gano wannan app a Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Raba</string>
+    <string name="in_app_share_banner_btn_not_now">Ba yanzu ba</string>
 </resources>
