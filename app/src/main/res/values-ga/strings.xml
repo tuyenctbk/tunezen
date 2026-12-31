@@ -270,4 +270,16 @@
     <string name="signal_locked">SIGNAL LOCKED</string>
     <string name="signal_monitoring">MONITORING</string>
     <string name="strobe_locked">LOCKED 0.0c</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Nuashonrú ar fáil</string>
+    <string name="in_app_update_available_desc">Tá leagan níos nuaí réidh ar Google Play.</string>
+    <string name="in_app_update_btn_update">Nuashonraigh Anois</string>
+    <string name="in_app_update_downloading">Nuashonrú á íoslódáil…</string>
+    <string name="in_app_update_downloading_progress">Nuashonrú á íoslódáil (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Nuashonrú réidh le suiteáil</string>
+    <string name="in_app_update_ready_desc">Atosaigh an aip chun an nuashonrú a chríochnú.</string>
+    <string name="in_app_update_btn_restart">Atosaigh</string>
+    <string name="in_app_update_btn_dismiss">Dún</string>
+    <string name="in_app_update_installing">Nuashonrú á shuiteáil…</string>
 </resources>

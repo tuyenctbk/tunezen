@@ -270,4 +270,16 @@
     <string name="signal_locked">SIGNAL LOCKED</string>
     <string name="signal_monitoring">MONITORING</string>
     <string name="strobe_locked">LOCKED 0.0c</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Mmelite dị</string>
+    <string name="in_app_update_available_desc">Ụdị ọhụrụ dị njikere na Google Play.</string>
+    <string name="in_app_update_btn_update">Melite Ugbu a</string>
+    <string name="in_app_update_downloading">Na-ebudata mmelite…</string>
+    <string name="in_app_update_downloading_progress">Na-ebudata mmelite (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Mmelite dị njikere ịwụnye</string>
+    <string name="in_app_update_ready_desc">Malitegharịa ngwa ahụ iji mechaa mmelite ahụ.</string>
+    <string name="in_app_update_btn_restart">Malitegharịa</string>
+    <string name="in_app_update_btn_dismiss">Mechie</string>
+    <string name="in_app_update_installing">Na-awụnye mmelite…</string>
 </resources>

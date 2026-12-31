@@ -270,4 +270,16 @@
     <string name="signal_locked">SIGNAL LOCKED</string>
     <string name="signal_monitoring">MONITORING</string>
     <string name="strobe_locked">LOCKED 0.0c</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Akwai sabuntawa</string>
+    <string name="in_app_update_available_desc">Sabon sigar yana shirye a Google Play.</string>
+    <string name="in_app_update_btn_update">Sabunta Yanzu</string>
+    <string name="in_app_update_downloading">Ana sauke sabuntawa…</string>
+    <string name="in_app_update_downloading_progress">Ana sauke sabuntawa (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Sabuntawa a shirye take don shigarwa</string>
+    <string name="in_app_update_ready_desc">Sake kunna app don kammala sabuntawar.</string>
+    <string name="in_app_update_btn_restart">Sake kunnawa</string>
+    <string name="in_app_update_btn_dismiss">Rufe</string>
+    <string name="in_app_update_installing">Ana shigar da sabuntawa…</string>
 </resources>

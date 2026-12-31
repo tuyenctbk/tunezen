@@ -270,4 +270,16 @@
     <string name="signal_locked">SIGNAL LOCKED</string>
     <string name="signal_monitoring">MONITORING</string>
     <string name="strobe_locked">LOCKED 0.0c</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Adunay Update</string>
+    <string name="in_app_update_available_desc">Adunay mas bag-ong bersyon nga andam na sa Google Play.</string>
+    <string name="in_app_update_btn_update">I-update Karon</string>
+    <string name="in_app_update_downloading">Nag-download sa update…</string>
+    <string name="in_app_update_downloading_progress">Nag-download sa update (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Andam na I-install ang Update</string>
+    <string name="in_app_update_ready_desc">I-restart ang app aron makompleto ang update.</string>
+    <string name="in_app_update_btn_restart">I-restart</string>
+    <string name="in_app_update_btn_dismiss">Isira</string>
+    <string name="in_app_update_installing">Nag-install sa update…</string>
 </resources>

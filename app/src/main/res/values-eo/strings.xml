@@ -270,4 +270,16 @@
     <string name="signal_locked">SIGNAL LOCKED</string>
     <string name="signal_monitoring">MONITORING</string>
     <string name="strobe_locked">LOCKED 0.0c</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Ĝisdatigo havebla</string>
+    <string name="in_app_update_available_desc">Pli nova versio estas preta en Google Play.</string>
+    <string name="in_app_update_btn_update">Ĝisdatigi nun</string>
+    <string name="in_app_update_downloading">Elŝutante ĝisdatigon…</string>
+    <string name="in_app_update_downloading_progress">Elŝutante ĝisdatigon (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ĝisdatigo preta por instali</string>
+    <string name="in_app_update_ready_desc">Rekomencu la apon por fini la ĝisdatigon.</string>
+    <string name="in_app_update_btn_restart">Rekomenci</string>
+    <string name="in_app_update_btn_dismiss">Fermi</string>
+    <string name="in_app_update_installing">Instalante ĝisdatigon…</string>
 </resources>
