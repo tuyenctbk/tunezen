@@ -295,4 +295,21 @@
     <string name="in_app_share_banner_desc">Cuidigh le daoine eile an aip seo a fháil ar Google Play.</string>
     <string name="in_app_share_banner_btn_share">Roinn</string>
     <string name="in_app_share_banner_btn_not_now">Ní anois</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Prólóg Tacaíochta</string>
+    <string name="tip_jar_header">Coinnigh %1$s saor in aisce &amp; gan fógraí</string>
+    <string name="tip_jar_subtitle">Tá an aip seo go hiomlán saor in aisce agus gan fógraí. Tá síntiúis 100%% roghnach, próiseáilte go slán trí Google Play, agus ní dhíghlasálann siad gnéithe breise.</string>
+    <string name="tip_jar_tier_small_title">Caife</string>
+    <string name="tip_jar_tier_small_desc">Buíochas gasta</string>
+    <string name="tip_jar_tier_medium_title">Lón</string>
+    <string name="tip_jar_tier_medium_desc">Coinníonn sé nuashonruithe ag teacht</string>
+    <string name="tip_jar_tier_large_title">Tacaíocht</string>
+    <string name="tip_jar_tier_large_desc">Cuidíonn sé le gnéithe nua gan fógraí</string>
+    <string name="tip_jar_btn_tip">Tabhair Tacaíocht</string>
+    <string name="tip_jar_btn_not_now">Ní anois</string>
+    <string name="tip_jar_btn_dont_ask">Ná fiafraigh arís</string>
+    <string name="tip_jar_thank_you_title">Go raibh maith agat!</string>
+    <string name="tip_jar_thank_you_desc">Cuidíonn do thacaíocht le %1$s a choinneáil saor in aisce agus gan fógraí.</string>
+    <string name="tip_jar_error_unavailable">Níl Google Play Billing ar fáil faoi láthair. Bain triail eile as níos déanaí.</string>
 </resources>

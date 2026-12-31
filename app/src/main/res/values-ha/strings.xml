@@ -295,4 +295,21 @@
     <string name="in_app_share_banner_desc">Taimaka wa wasu su gano wannan app a Google Play.</string>
     <string name="in_app_share_banner_btn_share">Raba</string>
     <string name="in_app_share_banner_btn_not_now">Ba yanzu ba</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Kwalbar Tallafi</string>
+    <string name="tip_jar_header">Ci gaba da barin %1$s kyauta ba talla</string>
+    <string name="tip_jar_subtitle">Wannan app kyauta ne kuma ba shi da talla. Tallafi 100%% na zaɓi ne, ana sarrafa shi cikin aminci ta Google Play, kuma baya buɗe ƙarin fasaloli.</string>
+    <string name="tip_jar_tier_small_title">Tallafin Kofi</string>
+    <string name="tip_jar_tier_small_desc">Godiya mai sauri</string>
+    <string name="tip_jar_tier_medium_title">Tallafin Abincin Rana</string>
+    <string name="tip_jar_tier_medium_desc">Yana ci gaba da sabuntawa</string>
+    <string name="tip_jar_tier_large_title">Tallafin Mai goyon baya</string>
+    <string name="tip_jar_tier_large_desc">Yana tallafawa sabbin fasaloli ba talla</string>
+    <string name="tip_jar_btn_tip">Ba da Tallafi</string>
+    <string name="tip_jar_btn_not_now">Ba yanzu ba</string>
+    <string name="tip_jar_btn_dont_ask">Kada a sake tambaya</string>
+    <string name="tip_jar_thank_you_title">Na gode!</string>
+    <string name="tip_jar_thank_you_desc">Tallafinka yana taimakawa %1$s ya kasance kyauta ba talla.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ba ya samuwa a yanzu. Da fatan za a sake gwadawa daga baya.</string>
 </resources>

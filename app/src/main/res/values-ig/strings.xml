@@ -295,4 +295,21 @@
     <string name="in_app_share_banner_desc">Nyere ndị ọzọ aka ịchọta ngwa a na Google Play.</string>
     <string name="in_app_share_banner_btn_share">Kekọrịta</string>
     <string name="in_app_share_banner_btn_not_now">Ọ bụghị ugbu a</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Ite Nkwado</string>
+    <string name="tip_jar_header">Debe %1$s n\'efu &amp; na-enweghị mgbasa ozi</string>
+    <string name="tip_jar_subtitle">Ngwa a dị kpamkpam n\'efu ma enweghị mgbasa ozi. Onyinye bụ 100%% nhọrọ, a na-ahazi ya n\'enweghị nsogbu site na Google Play, ma ọ naghị emepe atụmatụ ọzọ.</string>
+    <string name="tip_jar_tier_small_title">Onyinye Kọfị</string>
+    <string name="tip_jar_tier_small_desc">Ekele ngwa ngwa</string>
+    <string name="tip_jar_tier_medium_title">Onyinye Nri Ehihie</string>
+    <string name="tip_jar_tier_medium_desc">Na-eme ka mmelite na-abịa</string>
+    <string name="tip_jar_tier_large_title">Onyinye Nkwado</string>
+    <string name="tip_jar_tier_large_desc">Na-akwado atụmatụ ọhụrụ na-enweghị mgbasa ozi</string>
+    <string name="tip_jar_btn_tip">Nye Onyinye</string>
+    <string name="tip_jar_btn_not_now">Ọ bụghị ugbu a</string>
+    <string name="tip_jar_btn_dont_ask">Ajụla ọzọ</string>
+    <string name="tip_jar_thank_you_title">Daalụ!</string>
+    <string name="tip_jar_thank_you_desc">Nkwado gị na-enyere aka idebe %1$s n\'efu na-enweghị mgbasa ozi.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing adịghị ugbu a. Biko nwaa ọzọ ma e mechaa.</string>
 </resources>

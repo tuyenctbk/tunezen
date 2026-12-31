@@ -295,4 +295,21 @@
     <string name="in_app_share_banner_desc">Helpu aliajn malkovri ĉi tiun apon en Google Play.</string>
     <string name="in_app_share_banner_btn_share">Kunhavigi</string>
     <string name="in_app_share_banner_btn_not_now">Ne nun</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Trinkmonujo</string>
+    <string name="tip_jar_header">Tenu %1$s senpaga kaj sen reklamo</string>
+    <string name="tip_jar_subtitle">Ĉi tiu apo estas tute senpaga kaj sen reklamo. Trinkmono estas 100%% nedeviga, sekure traktata per Google Play, kaj ne malŝlosas pliajn funkciojn.</string>
+    <string name="tip_jar_tier_small_title">Kafa trinkmono</string>
+    <string name="tip_jar_tier_small_desc">Rapida danko</string>
+    <string name="tip_jar_tier_medium_title">Tagmanĝa trinkmono</string>
+    <string name="tip_jar_tier_medium_desc">Subtenas ĝisdatigojn</string>
+    <string name="tip_jar_tier_large_title">Subtena trinkmono</string>
+    <string name="tip_jar_tier_large_desc">Subtenas novajn funkciojn sen reklamo</string>
+    <string name="tip_jar_btn_tip">Doni trinkmonon</string>
+    <string name="tip_jar_btn_not_now">Ne nun</string>
+    <string name="tip_jar_btn_dont_ask">Ne demandu denove</string>
+    <string name="tip_jar_thank_you_title">Dankon!</string>
+    <string name="tip_jar_thank_you_desc">Via subteno helpas teni %1$s senpaga kaj sen reklamo.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ne disponeblas nun. Bonvolu provi poste.</string>
 </resources>

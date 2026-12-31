@@ -295,4 +295,21 @@
     <string name="in_app_share_banner_desc">Tabangi ang uban nga makit-an kini nga app sa Google Play.</string>
     <string name="in_app_share_banner_btn_share">I-share</string>
     <string name="in_app_share_banner_btn_not_now">Dili karon</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Garapon sa Tip</string>
+    <string name="tip_jar_header">Ipadayon nga Libre ug Walay Ad ang %1$s</string>
+    <string name="tip_jar_subtitle">Kini nga app hingpit nga libre ug walay ad. Ang mga tip 100%% opsyonal, luwas nga giproseso pinaagi sa Google Play, ug walay dugang nga feature nga maablihan.</string>
+    <string name="tip_jar_tier_small_title">Tip sa Kape</string>
+    <string name="tip_jar_tier_small_desc">Dali nga pasalamat</string>
+    <string name="tip_jar_tier_medium_title">Tip sa Paniudto</string>
+    <string name="tip_jar_tier_medium_desc">Nagpabilin sa mga update</string>
+    <string name="tip_jar_tier_large_title">Tip sa Tigsuporta</string>
+    <string name="tip_jar_tier_large_desc">Nagsuporta sa bag-ong feature ug walay ad</string>
+    <string name="tip_jar_btn_tip">Pagbilin og Tip</string>
+    <string name="tip_jar_btn_not_now">Dili karon</string>
+    <string name="tip_jar_btn_dont_ask">Ayaw na pangutana</string>
+    <string name="tip_jar_thank_you_title">Salamat!</string>
+    <string name="tip_jar_thank_you_desc">Ang imong suporta makatabang sa pagpabilin sa %1$s nga libre ug walay ad.</string>
+    <string name="tip_jar_error_unavailable">Dili magamit ang Google Play Billing karon. Palihug sulayi pag-usab unya.</string>
 </resources>
